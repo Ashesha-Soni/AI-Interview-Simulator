@@ -152,7 +152,7 @@ if st.session_state.chat_complete and not st.session_state.feedback_shown:
         st.write("Fetching feedback....")
 
 if st.session_state.feedback_shown:
-    st.subheader("Feedabck")
+    st.subheader("Feedback")
 
     conversation_history = "\n".join([f"{msg["role"]}: {msg["content"]}" for msg in st.session_state.messages])
 
