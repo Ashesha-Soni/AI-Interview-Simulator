@@ -66,7 +66,7 @@ if not st.session_state.setup_complete:
 
     st.session_state["company"] = st.selectbox(
         "Choose the company you want to interview for",
-        ("Amazon", "Meta", "Google", "Microsoft","Apple", "Netflix", "LinkedIn", "Spotify"))
+        ("Amazon", "Meta", "Google", "Microsoft","Apple", "Netflix", "LinkedIn", "Spotify", "Salesforce", "X (Twitter)", "Tesla", "Nvidia", "Intel", "IBM", "Oracle", "Adobe", "Uber", "Airbnb", "Snapchat", "Pinterest", "Flipkart", "PayPal", "Atlassian", "Deloitte", "Capgemini", "Infosys", "TCS", "Wipro", "Cognizant", "HCL Technologies", "Accenture", "EY", "KPMG", "PwC"))
 
     if st.button("Start Interview", on_click=complete_setup):
         st.write("Setup complete. Starting interview....")
