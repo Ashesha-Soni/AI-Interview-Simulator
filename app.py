@@ -2,7 +2,7 @@ import streamlit as st
 from groq import Groq
 from streamlit_js_eval import streamlit_js_eval
 
-st.set_page_config(page_title="Streamlit Chat", page_icon="💬")
+st.set_page_config(page_title="MockMate | AI Interview Simulator", page_icon="🎯")
 st.title("MockMate")
 st.caption("AI-Powered Mock Interview & Evaluation")
 
@@ -66,7 +66,7 @@ if not st.session_state.setup_complete:
 
     st.session_state["company"] = st.selectbox(
         "Choose the company you want to interview for",
-        ("Amazon", "Meta", "Google", "Microsoft","Apple", "Netflix", "LinkedIn", "Spotify", "Salesforce", "X (Twitter)", "Tesla", "Nvidia", "Intel", "IBM", "Oracle", "Adobe", "Uber", "Airbnb", "Snapchat", "Pinterest", "Flipkart", "PayPal", "Atlassian", "Deloitte", "Capgemini", "Infosys", "TCS", "Wipro", "Cognizant", "HCL Technologies", "Accenture", "EY", "KPMG", "PwC"))
+        ("Amazon", "Meta", "Google", "Microsoft","Apple", "Netflix", "LinkedIn", "Spotify", "Salesforce", "X (Twitter)", "Tesla", "Nvidia", "Intel", "IBM", "Oracle", "Adobe", "Uber", "Airbnb", "Snapchat", "Pinterest", "Flipkart", "PayPal", "Atlassian", "Capgemini", "Infosys", "TCS", "Wipro", "Cognizant", "HCL Technologies", "Accenture", "Deloitte", "EY", "KPMG", "PwC"))
 
     if st.button("Start Interview", on_click=complete_setup):
         st.write("Setup complete. Starting interview....")
