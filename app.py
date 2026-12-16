@@ -130,18 +130,23 @@ if st.session_state.setup_complete and not st.session_state.feedback_shown and n
                 st.markdown(prompt)
 
             if st.session_state.user_message_count < 4:
-                with st.chat_message("assistant"):
-                    stream = client.chat.completions.create(
-                        model= st.session_state["groq_model"],
-                        messages= [
-                            {"role": m["role"], "content": m["content"]}
-                            for m in st.session_state.messages
-                        ],
-                        stream = True
-                    )
-                    response = st.write_stream(generate_response(stream))
-            
-                st.session_state.messages.append({"role": "assistant", "content": response})
+                try:
+                    with st.chat_message("assistant"):
+                        stream = client.chat.completions.create(
+                            model= st.session_state["groq_model"],
+                            messages= [
+                                {"role": m["role"], "content": m["content"]}
+                                for m in st.session_state.messages
+                            ],
+                            stream = True
+                        )
+                        response = st.write_stream(generate_response(stream))
+                
+                    st.session_state.messages.append({"role": "assistant", "content": response})
+
+                except Exception as e:
+                    st.error("Unable to generate a response. Please try again.")
+                    print(f"Groq API Error: {e}")
 
             st.session_state.user_message_count += 1
 
